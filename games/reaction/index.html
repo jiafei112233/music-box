@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e9f75">
+<title>反应测试 · 坤坤盒</title>
+<meta name="description" content="坤坤盒反应测试：靶子出现后马上开枪，5 枪测出你的反应速度。">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-reaction">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="../../games.html" aria-label="返回游戏列表">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="topbar-title" href="../../index.html">坤坤盒</a>
+      <span class="topbar-spacer" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main class="page narrow reaction-page">
+    <header class="page-head">
+      <p class="eyebrow">REACTION TEST</p>
+      <h1>反应测试</h1>
+      <p class="lead">靶子一出现就开枪，共 5 枪，测测你的反应速度。</p>
+    </header>
+
+    <section class="reaction-panel" aria-label="反应测试靶场">
+      <div class="panel-head">
+        <span class="round-pill"><span class="round-dot"></span><span id="round-text">准备开始</span></span>
+        <span class="ammo">∞ 子弹</span>
+      </div>
+      <div class="panel-stats">
+        <div class="stat"><span class="stat-label">上一枪</span><strong class="stat-value" id="stat-last">—</strong></div>
+        <div class="stat hot"><span class="stat-label">平均</span><strong class="stat-value" id="stat-avg">—</strong></div>
+        <div class="stat"><span class="stat-label">最佳</span><strong class="stat-value" id="stat-best">—</strong></div>
+      </div>
+
+      <div class="stage" id="stage" aria-label="靶场，靶子出现后点它开枪">
+        <div class="stage-msg" id="stage-msg" hidden>准备…</div>
+
+        <div class="target-wrap" id="target-wrap" hidden>
+          <span class="hit-badge" id="hit-badge">0<small>ms</small></span>
+          <span class="reticle"></span>
+          <span class="target"></span>
+        </div>
+
+        <div class="stage-overlay" id="start-overlay">
+          <div class="overlay-inner">
+            <p class="overlay-kicker">5 枪制 · 测反应</p>
+            <p class="overlay-title">准备好了吗？</p>
+            <p class="overlay-sub">靶子出现后，马上点它开枪</p>
+            <button class="shot-btn" id="start-btn" type="button">开始测试</button>
+          </div>
+        </div>
+
+        <div class="stage-overlay" id="result-overlay" hidden>
+          <div class="overlay-inner">
+            <p class="overlay-kicker">测试完成</p>
+            <p class="result-label">平均反应</p>
+            <p class="result-average" id="result-avg">—</p>
+            <p class="result-rating" id="result-rating">—</p>
+            <p class="result-meta">
+              <span>最佳 <b id="result-best">—</b></span>
+              <span>空枪 <b id="result-miss">0 次</b></span>
+            </p>
+            <button class="shot-btn" id="restart-btn" type="button">再来一次</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-foot">
+        <span class="foot-dot"></span>
+        <span id="foot-text">点击开始，等靶子出现再开枪</span>
+      </div>
+    </section>
+
+    <p class="micro">点空白处算空枪 · 一共 5 枪</p>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
