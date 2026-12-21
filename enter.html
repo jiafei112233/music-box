@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e9f75">
+<title>坤坤盒 · 音效与音乐</title>
+<meta name="description" content="坤坤盒音效与音乐：点一下按钮，就会发出鸡声。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-enter">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="index.html" aria-label="返回首页">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="topbar-title" href="index.html">坤坤盒</a>
+      <span class="topbar-spacer" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main class="board">
+    <h1 class="sr-only">坤坤盒 · 音效与音乐</h1>
+
+    <section class="board-section" aria-labelledby="sound-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="sound-title">音效区域</h2>
+          <p class="section-sub">27 个声音 · 点一下就会响</p>
+        </div>
+        <div class="head-actions">
+          <button class="mini-action" id="restart-top" type="button" disabled>开头</button>
+          <button class="mini-action stop" id="stop-top" type="button" disabled>停止</button>
+        </div>
+      </div>
+      <div class="sound-grid" id="sound-grid"></div>
+      <div class="sound-grid three" id="sound-grid-wide"></div>
+    </section>
+
+    <section class="board-section" aria-labelledby="music-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="music-title">音乐区域</h2>
+          <p class="section-sub">32 首 · 洗脑循环，小心上头</p>
+        </div>
+      </div>
+      <div class="sound-grid" id="music-grid"></div>
+    </section>
+
+    <p class="board-note">点击按钮就会发出鸡声 · 音频来自网络，仅供娱乐</p>
+  </main>
+
+  <div class="mini-player" id="mini-player" hidden>
+    <span class="mini-icon" aria-hidden="true">♪</span>
+    <div class="mini-info" aria-live="polite">
+      <div class="mini-title" id="mini-title"></div>
+      <div class="mini-progress"><i id="mini-progress-fill"></i></div>
+    </div>
+    <button class="mini-btn" id="restart-mini" type="button" aria-label="从头播放">↺</button>
+    <button class="mini-btn stop" id="stop-mini" type="button" aria-label="停止播放">■</button>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <audio id="player" preload="none"></audio>
+
+  <script src="assets/sounds.js"></script>
+  <script src="assets/enter.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e9f75">
+<title>表情包 · 坤坤盒</title>
+<meta name="description" content="坤坤盒表情包：点开看大图，长按或点按钮保存。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-stickers">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="index.html" aria-label="返回首页">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="topbar-title" href="index.html">坤坤盒</a>
+      <span class="topbar-spacer" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main class="page narrow">
+    <header class="page-head">
+      <p class="eyebrow">MEMES</p>
+      <h1>表情包</h1>
+      <p class="lead">点开看大图，长按或点按钮保存。</p>
+    </header>
+
+    <figure class="sticker-frame">
+      <img id="sticker-img" src="assets/sticker-display.jpg" alt="坤坤红围巾指人表情包" width="1200" height="1203" tabindex="0" role="button" aria-label="查看大图">
+      <figcaption>
+        <span>坤坤 · 表情包</span>
+        <span class="badge">1 / 1</span>
+      </figcaption>
+    </figure>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="assets/sticker.jpg" download="坤坤表情包.jpg">保存原图</a>
+      <a class="btn btn-ghost" href="index.html">返回首页</a>
+    </div>
+    <p class="micro">提示：点图片可放大，手机上也可以长按图片保存。</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="表情包大图" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <img src="assets/sticker.jpg" alt="坤坤红围巾指人表情包大图">
+    <a class="lightbox-save" href="assets/sticker.jpg" download="坤坤表情包.jpg">保存原图</a>
+  </div>
+
+  <script>
+  (() => {
+    const img = document.getElementById('sticker-img');
+    const box = document.getElementById('lightbox');
+    const close = document.getElementById('lightbox-close');
+    if (!img || !box || !close) return;
+
+    function open() {
+      box.hidden = false;
+      document.body.classList.add('modal-open');
+      close.focus();
+    }
+    function shut() {
+      box.hidden = true;
+      document.body.classList.remove('modal-open');
+      img.focus();
+    }
+
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+    close.addEventListener('click', shut);
+    box.addEventListener('click', (e) => {
+      if (e.target === box) shut();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !box.hidden) shut();
+    });
+  })();
+  </script>
+</body>
+</html>
