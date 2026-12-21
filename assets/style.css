@@ -260,6 +260,7 @@ a:focus-visible, button:focus-visible {
 
 .card-side {
   padding: 12px 13px;
+  text-align: left;
   box-shadow: 0 16px 32px -24px rgba(9, 80, 60, .3);
 }
 .card-statement {
@@ -318,6 +319,15 @@ a:focus-visible, button:focus-visible {
   color: rgba(18, 61, 47, .55);
 }
 .card-game .side-sub { color: rgba(58, 36, 0, .62); }
+.card-statement.playing {
+  box-shadow: 0 0 0 2px rgba(30, 190, 142, .35), 0 18px 34px -24px rgba(9, 80, 60, .5);
+}
+.card-statement.playing .side-icon { animation: beat .45s ease-in-out infinite alternate; }
+.card-statement.playing .side-arrow { background: var(--green); color: #fff; }
+@keyframes beat {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
 
 .home-foot {
   text-align: center;
