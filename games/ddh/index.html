@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="Author" content="kk">
+<meta name="Keywords" content="kk520">
+<meta name="Description" content=" ">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no,minimal-ui">
+<title>蔡徐坤邀请您微信通话 · 坤坤盒</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<style type="text/css">
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: #e3e9f5;
+  -webkit-tap-highlight-color: transparent;
+}
+#container {
+  height: 100%;
+  background: url('img/bg.jpg') no-repeat top center / 100% 100%;
+  cursor: pointer;
+}
+#jntm { display: none; }
+audio, #jntm_music { display: none; }
+</style>
+</head>
+<body>
+<div id="container">
+  <audio id="wx_music" src="cxkdh.mp3" controls loop autoplay></audio>
+</div>
+<div id="jntm"></div>
+<audio id="cxk_song" src="cxk.mp3" preload="none"></audio>
+
+<script>
+  var ele = document.getElementById("wx_music");
+  ele.addEventListener('canplay', function () {
+    setTimeout(function () {
+      var p = ele.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }, 500);
+  });
+
+  document.getElementById("container").onclick = function () {
+    try { ele.pause(); } catch (e) {}
+    if (ele.parentNode === this) this.removeChild(ele);
+    this.style.display = "none";
+
+    var jntm = document.getElementById("jntm");
+    jntm.style.display = "block";
+    jntm.innerHTML =
+      '<img src="img/1.jpg" width="100%" alt="">' +
+      '<img src="img/2.jpg" width="100%" alt="">' +
+      '<img src="img/3.jpg" width="100%" alt="">' +
+      '<img src="img/4.jpg" width="100%" alt="">' +
+      '<img src="img/5.jpg" width="100%" alt="">';
+
+    var song = document.getElementById("cxk_song");
+    try { song.currentTime = 0; } catch (e) {}
+    var p = song.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  };
+</script>
+<script src="../game-back.js"></script>
+</body>
+</html>

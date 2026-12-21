@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="../../assets/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+    <title>坤坤跳跳乐 · 坤坤盒</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js"></script>
+</head>
+
+<body id="t" class="offline">
+    <div id="messageBox" class="sendmessage">
+        <h1 style="text-align: center;font-family: 'Open Sans', sans-serif;">菜虚鲲跳跳乐</h1>
+        <div class="niokbutton" onclick="okbuttonsend()"></div>
+    </div>
+    <audio id="offline-sound-press">
+        <source src="audio/press.mp3" type="audio/mpeg">
+        </source>
+    </audio>
+    <audio id="offline-sound-hit">
+        <source src="audio/hit.mp3" type="audio/mpeg">
+        </source>
+    </audio>
+    <audio id="offline-sound-reached">
+        <source src="audio/reached.mp3" type="audio/mpeg">
+        </source>
+    </audio>
+    <div id="main-frame-error" class="interstitial-wrapper">
+        <div id="main-content">
+            <div class="icon icon-offline" alt=""></div>
+        </div>
+        <div id="offline-resources">
+            <img id="offline-resources-1x" src="100-offline-sprite.png">
+            <img id="offline-resources-2x" src="200-offline-sprite.png">
+            <template id="audio-resources">
+                <audio id="offline-sound-press">
+                    <source src="audio/press.mp3"
+                        type="audio/mpeg">
+                    </source>
+                </audio>
+                <audio id="offline-sound-hit">
+                    <source src="audio/hit.mp3"
+                        type="audio/mpeg">
+                    </source>
+                </audio>
+                <audio id="offline-sound-reached">
+                    <source src="audio/reached.mp3"
+                        type="audio/mpeg">
+                    </source>
+                </audio>
+            </template>
+        </div>
+    </div>
+    <div id="start-hint" style="text-align: center;">
+        点击屏幕空白处开始或跳跃
+    </div>
+
+    <div style="text-align: center;position: relative;z-index: 2;">
+        <h1><a href=""></a></h1>
+    </div>
+
+    <script>
+        function okbuttonsend() {
+            var box = document.getElementById("messageBox");
+            if (box) box.style.visibility = "hidden";
+        }
+        function hideStartHints() {
+            var box = document.getElementById("messageBox");
+            if (box) box.style.visibility = "hidden";
+            var hint = document.getElementById("start-hint");
+            if (hint) hint.style.display = "none";
+        }
+        document.addEventListener("keydown", function (evt) {
+            var key = evt.keyCode || evt.which;
+            if (key === 32) hideStartHints();
+        });
+        document.addEventListener("touchstart", hideStartHints, { passive: true });
+        document.addEventListener("pointerdown", hideStartHints, { passive: true });
+    </script>
+    <script src="../game-back.js"></script>
+</body>
+</html>
