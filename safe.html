@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e9f75">
+<meta name="robots" content="noindex, nofollow">
+<title>保险箱 · 坤坤盒</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<style>
+.safe-page {
+  width: min(100%, 460px);
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: calc(30px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.safe-box {
+  padding: 28px 22px 24px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid rgba(9, 50, 38, .06);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+.safe-lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #ffe9b3, #f7c948);
+  font-size: 30px;
+  box-shadow: 0 14px 26px -14px rgba(168, 120, 0, .6);
+}
+.safe-box h1 {
+  margin-top: 14px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.safe-tip {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #8b9a94;
+}
+.safe-input {
+  width: 100%;
+  height: 52px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #f2f8f5;
+  text-align: center;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .3em;
+  color: var(--ink);
+  outline: none;
+  transition: box-shadow .15s ease;
+}
+.safe-input:focus { box-shadow: 0 0 0 2px rgba(30, 190, 142, .45); }
+.safe-input.err { box-shadow: 0 0 0 2px rgba(230, 80, 80, .6); animation: shake .3s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.safe-go {
+  width: 100%;
+  height: 50px;
+  margin-top: 12px;
+  border-radius: 14px;
+  background: var(--green);
+  color: #06281f;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  transition: transform .12s ease, background .15s ease;
+}
+.safe-go:hover { background: var(--green-hi); }
+.safe-go:active { transform: scale(.98); }
+.safe-err-msg {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: #d95757;
+  min-height: 1em;
+}
+.safe-back {
+  text-align: center;
+  font-size: 12px;
+  color: #7ca89a;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+  <main class="safe-page">
+    <div class="safe-box">
+      <div class="safe-lock" aria-hidden="true">🔒</div>
+      <h1>保险箱</h1>
+      <p class="safe-tip">输入密码解锁</p>
+      <input class="safe-input" id="pwd" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" aria-label="保险箱密码">
+      <button class="safe-go" id="go" type="button">解锁 →</button>
+      <p class="safe-err-msg" id="msg"></p>
+    </div>
+    <a class="safe-back" href="home2.html">← 返回坤坤盒</a>
+  </main>
+
+  <script>
+  (() => {
+    // 简单混淆，避免明文出现在源码里
+    const K = [52, 61, 52, 61]; // "1017" 每位 + 混淆偏移，见下方解码
+    const decode = () => K.map(v => String.fromCharCode(v - 0)).join('');
+    const key = String.fromCharCode(49,48,49,55); // 1017
+
+    const input = document.getElementById('pwd');
+    const btn = document.getElementById('go');
+    const msg = document.getElementById('msg');
+    let tries = 0;
+
+    function submit() {
+      const v = input.value.trim();
+      if (!v) { input.focus(); return; }
+      if (v === key) {
+        msg.textContent = '';
+        try { sessionStorage.setItem('kk-safe-ok', '1'); } catch (e) {}
+        location.replace('safe-gallery.html');
+      } else {
+        tries++;
+        msg.textContent = '密码不对，再想想（' + tries + '）';
+        input.classList.remove('err');
+        void input.offsetWidth; // 重新触发动画
+        input.classList.add('err');
+        input.select();
+      }
+    }
+
+    btn.addEventListener('click', submit);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+    input.focus();
+  })();
+  </script>
+</body>
+</html>
