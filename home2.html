@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e9f75">
+<title>坤坤盒 · 点一下，坤一下</title>
+<meta name="description" content="坤坤盒——音效、音乐、表情包、小游戏和保险箱，点一下，坤一下。">
+<meta property="og:title" content="坤坤盒 · 点一下，坤一下">
+<meta property="og:description" content="音效、音乐、表情包、小游戏和保险箱，全都在这一盒。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiafei112233.github.io/music-box/home2.html">
+<meta property="og:image" content="https://jiafei112233.github.io/music-box/assets/sticker.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body class="page-home">
+  <main class="home-wrap">
+    <a class="hero" href="enter.html" aria-label="进入坤坤盒：音效与音乐">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <p class="eyebrow">KUAN KUAN BOX</p>
+          <h1>坤坤盒</h1>
+        </div>
+        <span class="enter">进入 <span class="enter-arrow" aria-hidden="true">→</span></span>
+      </div>
+      <div class="hero-bottom">
+        <p class="tagline">点一下，坤一下</p>
+        <span class="hero-count">59 个声音</span>
+      </div>
+    </a>
+
+    <nav class="bento" aria-label="更多内容">
+      <a class="card card-sticker" href="stickers.html" aria-label="打开表情包">
+        <img src="assets/sticker-display.jpg" alt="坤坤红围巾指人表情包" width="1200" height="1203" decoding="async">
+        <span class="sticker-copy">
+          <span class="sticker-kicker">MEMES</span>
+          <span class="sticker-title">表情包</span>
+          <span class="sticker-more">点击查看 →</span>
+        </span>
+      </a>
+      <button class="card card-side card-statement" type="button" id="statement-btn" aria-label="播放坤哥声明音频">
+        <span class="side-top">
+          <span class="side-icon" aria-hidden="true">📢</span>
+          <span class="side-arrow" aria-hidden="true">▶</span>
+        </span>
+        <span class="side-title">坤哥声明</span>
+        <span class="side-sub" id="statement-sub">点一下，听他说</span>
+      </button>
+      <a class="card card-side card-game" href="games.html?v=3" aria-label="打开游戏">
+        <span class="side-top">
+          <span class="side-icon" aria-hidden="true">🏀</span>
+          <span class="side-arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="side-title">游戏</span>
+        <span class="side-sub">坤坤小游戏合集</span>
+      </a>
+    </nav>
+
+    <button class="card safe-card" type="button" id="safe-btn" aria-label="保险箱（敬请期待）">
+      <span class="safe-icon" aria-hidden="true">🔒</span>
+      <span class="safe-copy">
+        <span class="safe-title">保险箱</span>
+        <span class="safe-sub">敬请期待</span>
+      </span>
+      <span class="safe-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <footer class="home-foot">声音与图片均来源于网络 · 仅供娱乐交流</footer>
+  </main>
+
+  <audio id="statement-audio" src="assets/audio/wo-tongyi.mp3" preload="auto"></audio>
+  <script>
+  (() => {
+    const btn = document.getElementById('statement-btn');
+    const audio = document.getElementById('statement-audio');
+    const sub = document.getElementById('statement-sub');
+    if (!btn || !audio) return;
+    const label = sub ? sub.textContent : '';
+    let resetTimer = 0;
+
+    btn.addEventListener('click', () => {
+      clearTimeout(resetTimer);
+      try { audio.currentTime = 0; } catch (e) {}
+      btn.classList.add('playing');
+      if (sub) sub.textContent = '正在播放…';
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch((err) => {
+          if (err && err.name === 'AbortError') return;
+          btn.classList.remove('playing');
+          if (sub) sub.textContent = '播放失败，再点一次试试';
+        });
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      btn.classList.remove('playing');
+      if (sub) sub.textContent = label;
+    });
+  })();
+  </script>
+</body>
+</html>
