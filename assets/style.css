@@ -509,7 +509,8 @@ a:focus-visible, button:focus-visible {
   border: 1px solid rgba(9, 50, 38, .05);
   box-shadow: var(--shadow-soft);
 }
-.sticker-frame img {
+.sticker-frame img,
+.sticker-frame canvas {
   width: 100%;
   height: auto;
   border-radius: 18px;
