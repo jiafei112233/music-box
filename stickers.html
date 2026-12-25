@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e9f75">
 <title>表情包 · 坤坤盒</title>
-<meta name="description" content="坤坤盒表情包：点开看大图。">
+<meta name="description" content="坤坤盒表情包：点开看大图，长按或点按钮保存。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -24,11 +24,11 @@
     <header class="page-head">
       <p class="eyebrow">MEMES</p>
       <h1>表情包</h1>
-      <p class="lead">点开看大图。</p>
+      <p class="lead">点开看大图，长按或点按钮保存。</p>
     </header>
 
     <figure class="sticker-frame">
-      <canvas id="sticker-img" width="1200" height="1203" tabindex="0" role="button" aria-label="查看大图"></canvas>
+      <img id="sticker-img" src="assets/sticker-display.jpg" alt="坤坤红围巾指人表情包" width="1200" height="1203" tabindex="0" role="button" aria-label="查看大图">
       <figcaption>
         <span>坤坤 · 表情包</span>
         <span class="badge">1 / 1</span>
@@ -36,49 +36,28 @@
     </figure>
 
     <div class="btn-row">
-      <a class="btn btn-primary" href="games.html?v=4">去玩游戏</a>
-      <a class="btn btn-ghost" href="home2.html">返回首页</a>
+      <a class="btn btn-primary" href="assets/sticker.jpg" download="坤坤表情包.jpg">保存原图</a>
+      <a class="btn btn-ghost" href="index.html">返回首页</a>
     </div>
-    <p class="micro">图片仅限在线查看。</p>
+    <p class="micro">提示：点图片可放大，手机上也可以长按图片保存。</p>
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="表情包大图" hidden>
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">×</button>
-    <div id="lightbox-slot"></div>
+    <img src="assets/sticker.jpg" alt="坤坤红围巾指人表情包大图">
+    <a class="lightbox-save" href="assets/sticker.jpg" download="坤坤表情包.jpg">保存原图</a>
   </div>
 
   <script>
   (() => {
-    // 把图片画进 canvas：页面无 <img>，长按没有"保存图片"选项
-    function drawInto(canvas, src, cb) {
-      const img = new Image();
-      img.onload = () => {
-        canvas.width = img.width;
-        canvas.height = img.height;
-        canvas.getContext('2d').drawImage(img, 0, 0);
-        if (cb) cb();
-      };
-      img.src = src;
-    }
-
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('dragstart', e => e.preventDefault());
-
     const img = document.getElementById('sticker-img');
     const box = document.getElementById('lightbox');
     const close = document.getElementById('lightbox-close');
-    const slot = document.getElementById('lightbox-slot');
     if (!img || !box || !close) return;
-
-    drawInto(img, 'assets/sticker-display.jpg');
 
     function open() {
       box.hidden = false;
       document.body.classList.add('modal-open');
-      slot.innerHTML = '';
-      const big = document.createElement('canvas');
-      drawInto(big, 'assets/sticker-display.jpg');
-      slot.appendChild(big);
       close.focus();
     }
     function shut() {
