@@ -51,25 +51,56 @@
   font-size: 11.5px;
   color: #8b9a94;
 }
-.safe-input {
-  width: 100%;
-  height: 52px;
+/* 四格密码框：隐藏的真实输入框 + 四个展示格 */
+.safe-input-row {
+  position: relative;
+  display: flex;
+  gap: 12px;
   margin-top: 18px;
-  padding: 0 16px;
-  border: 0;
+  cursor: text;
+}
+.safe-cell {
+  flex: 1;
+  height: 56px;
   border-radius: 14px;
   background: #f2f8f5;
-  text-align: center;
-  font: inherit;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: .3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
   color: var(--ink);
-  outline: none;
-  transition: box-shadow .15s ease;
+  transition: box-shadow .15s ease, background .15s ease;
 }
-.safe-input:focus { box-shadow: 0 0 0 2px rgba(30, 190, 142, .45); }
-.safe-input.err { box-shadow: 0 0 0 2px rgba(230, 80, 80, .6); animation: shake .3s ease; }
+.safe-cell i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b9c9c2;
+  transition: transform .12s ease;
+}
+.safe-cell.filled i { background: var(--green-deep); }
+.safe-cell.cur { box-shadow: 0 0 0 2px rgba(30, 190, 142, .5); }
+.safe-cell.cur i { transform: scale(1.25); }
+.safe-input-row.err .safe-cell {
+  box-shadow: 0 0 0 2px rgba(230, 80, 80, .6);
+  animation: shake .3s ease;
+}
+/* 透明输入框盖在格子行上：点任意处弹出系统键盘 */
+.safe-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 1px;
+  text-align: center;
+  outline: none;
+  -webkit-text-fill-color: transparent;
+}
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-6px); }
@@ -109,7 +140,13 @@
       <div class="safe-lock" aria-hidden="true">🔒</div>
       <h1>保险箱</h1>
       <p class="safe-tip">输入密码解锁</p>
-      <input class="safe-input" id="pwd" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" aria-label="保险箱密码">
+      <div class="safe-input-row" id="row">
+        <span class="safe-cell cur" id="c0"><i></i></span>
+        <span class="safe-cell" id="c1"><i></i></span>
+        <span class="safe-cell" id="c2"><i></i></span>
+        <span class="safe-cell" id="c3"><i></i></span>
+        <input class="safe-input" id="pwd" type="password" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="保险箱密码">
+      </div>
       <button class="safe-go" id="go" type="button">解锁 →</button>
       <p class="safe-err-msg" id="msg"></p>
     </div>
@@ -118,15 +155,26 @@
 
   <script>
   (() => {
-    // 简单混淆，避免明文出现在源码里
-    const K = [52, 61, 52, 61]; // "1017" 每位 + 混淆偏移，见下方解码
-    const decode = () => K.map(v => String.fromCharCode(v - 0)).join('');
     const key = String.fromCharCode(49,48,49,55); // 1017
 
     const input = document.getElementById('pwd');
+    const row = document.getElementById('row');
+    const cells = [0,1,2,3].map(i => document.getElementById('c'+i));
     const btn = document.getElementById('go');
     const msg = document.getElementById('msg');
     let tries = 0;
+
+    function render() {
+      const v = input.value;
+      cells.forEach((c, i) => {
+        c.classList.toggle('filled', i < v.length);
+        c.classList.toggle('cur', i === v.length);
+      });
+    }
+    input.addEventListener('input', () => {
+      render();
+      if (input.value.length === 4) submit();
+    });
 
     function submit() {
       const v = input.value.trim();
@@ -138,10 +186,11 @@
       } else {
         tries++;
         msg.textContent = '密码不对，再想想（' + tries + '）';
-        input.classList.remove('err');
-        void input.offsetWidth; // 重新触发动画
-        input.classList.add('err');
-        input.select();
+        row.classList.remove('err');
+        void row.offsetWidth; // 重新触发动画
+        row.classList.add('err');
+        input.value = '';
+        render();
       }
     }
 
