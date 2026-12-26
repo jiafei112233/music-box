@@ -8,14 +8,40 @@
 <meta name="description" content="坤坤盒表情包：点开看大图，长按或点按钮保存。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+/* 表情包翻页：一屏一张，左右箭头切换 */
+.sticker-wrap { position: relative; }
+.sticker-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .9);
+  color: #355247;
+  font-size: 18px;
+  box-shadow: 0 6px 16px rgba(9, 50, 38, .14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .15s ease, transform .1s ease;
+}
+.sticker-nav:active { transform: translateY(-50%) scale(.92); }
+.sticker-nav:disabled { opacity: .25; }
+.sticker-nav.left { left: 20px; }
+.sticker-nav.right { right: 20px; }
+</style>
 </head>
 <body class="page-stickers">
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="back" href="index.html" aria-label="返回首页">
+      <a class="back" href="home2.html" aria-label="返回首页">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a class="topbar-title" href="index.html">坤坤盒</a>
+      <a class="topbar-title" href="home2.html">坤坤盒</a>
       <span class="topbar-spacer" aria-hidden="true"></span>
     </div>
   </header>
@@ -27,38 +53,93 @@
       <p class="lead">点开看大图，长按或点按钮保存。</p>
     </header>
 
-    <figure class="sticker-frame">
+    <figure class="sticker-frame sticker-wrap">
       <img id="sticker-img" src="assets/sticker-display.jpg" alt="坤坤红围巾指人表情包" width="1200" height="1203" tabindex="0" role="button" aria-label="查看大图">
       <figcaption>
-        <span>坤坤 · 表情包</span>
-        <span class="badge">1 / 1</span>
+        <span id="sticker-name">坤坤 · 表情包</span>
+        <span class="badge" id="sticker-badge">1 / 2</span>
       </figcaption>
+      <button class="sticker-nav left" id="prev" type="button" aria-label="上一张">‹</button>
+      <button class="sticker-nav right" id="next" type="button" aria-label="下一张">›</button>
     </figure>
 
     <div class="btn-row">
-      <a class="btn btn-primary" href="assets/sticker.jpg" download="坤坤表情包.jpg">保存原图</a>
-      <a class="btn btn-ghost" href="index.html">返回首页</a>
+      <a class="btn btn-primary" id="save-btn" href="assets/sticker.jpg" download="坤坤表情包.jpg">保存原图</a>
+      <a class="btn btn-ghost" href="home2.html">返回首页</a>
     </div>
     <p class="micro">提示：点图片可放大，手机上也可以长按图片保存。</p>
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="表情包大图" hidden>
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">×</button>
-    <img src="assets/sticker.jpg" alt="坤坤红围巾指人表情包大图">
-    <a class="lightbox-save" href="assets/sticker.jpg" download="坤坤表情包.jpg">保存原图</a>
+    <img id="lightbox-img" src="assets/sticker.jpg" alt="表情包大图">
+    <a class="lightbox-save" id="lightbox-save" href="assets/sticker.jpg" download="坤坤表情包.jpg">保存原图</a>
   </div>
 
   <script>
   (() => {
+    const stickers = [
+      { display: 'assets/sticker-display.jpg', full: 'assets/sticker.jpg',  name: '坤坤 · 表情包',   file: '坤坤表情包.jpg' },
+      { display: 'assets/sticker2-display.jpg', full: 'assets/sticker2.jpg', name: '圣诞礼物 · 表情包', file: '圣诞礼物表情包.jpg' }
+    ];
+    let cur = 0;
+
     const img = document.getElementById('sticker-img');
+    const nameEl = document.getElementById('sticker-name');
+    const badge = document.getElementById('sticker-badge');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const saveBtn = document.getElementById('save-btn');
     const box = document.getElementById('lightbox');
-    const close = document.getElementById('lightbox-close');
-    if (!img || !box || !close) return;
+    const closeBtn = document.getElementById('lightbox-close');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbSave = document.getElementById('lightbox-save');
+    if (!img || !box || !closeBtn) return;
+
+    // 预载第二张展示图，切换不闪
+    const pre = new Image(); pre.src = stickers[1].display;
+
+    function show(i) {
+      cur = Math.max(0, Math.min(stickers.length - 1, i));
+      const s = stickers[cur];
+      img.src = s.display;
+      img.alt = s.name;
+      img.width = cur === 0 ? 1200 : 1584;
+      img.height = cur === 0 ? 1203 : 1086;
+      nameEl.textContent = s.name;
+      badge.textContent = (cur + 1) + ' / ' + stickers.length;
+      saveBtn.href = s.full;
+      saveBtn.setAttribute('download', s.file);
+      prevBtn.disabled = cur === 0;
+      nextBtn.disabled = cur === stickers.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => show(cur - 1));
+    nextBtn.addEventListener('click', () => show(cur + 1));
+
+    // 左右滑动切图
+    let sx = 0, sy = 0, on = false;
+    document.addEventListener('touchstart', e => {
+      on = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, {passive: true});
+    document.addEventListener('touchend', e => {
+      if (!on) return; on = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) show(cur + 1); else show(cur - 1);
+      }
+    }, {passive: true});
 
     function open() {
+      const s = stickers[cur];
+      lbImg.src = s.full;
+      lbImg.alt = s.name + '大图';
+      lbSave.href = s.full;
+      lbSave.setAttribute('download', s.file);
       box.hidden = false;
       document.body.classList.add('modal-open');
-      close.focus();
+      closeBtn.focus();
     }
     function shut() {
       box.hidden = true;
@@ -73,13 +154,15 @@
         open();
       }
     });
-    close.addEventListener('click', shut);
+    closeBtn.addEventListener('click', shut);
     box.addEventListener('click', (e) => {
       if (e.target === box) shut();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !box.hidden) shut();
     });
+
+    show(0);
   })();
   </script>
 </body>
