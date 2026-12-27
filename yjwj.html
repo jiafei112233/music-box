@@ -5,79 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3d49d6">
 <title>永数无间 · 英雄列表</title>
-<meta name="description" content="永数无间英雄列表。">
+<meta name="description" content="永数无间英雄列表，点英雄看详情听台词。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <style>
 .yj-page {
   width: min(100%, 560px);
   margin: 0 auto;
   min-height: 100dvh;
-  padding: calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
 }
 .yj-head {
   position: relative;
-  margin: 4px 0 14px;
-  padding: 18px 20px 16px;
+  margin: 4px 0 16px;
+  padding: 20px 20px 18px 66px;
   border-radius: 24px;
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(260px 160px at 90% 0%, rgba(255, 255, 255, .16), transparent 70%),
-    linear-gradient(140deg, #5b6cff 0%, #3d49d6 55%, #262f9e 100%);
+    radial-gradient(260px 160px at 92% 0%, rgba(255, 255, 255, .18), transparent 70%),
+    linear-gradient(135deg, #5b6cff 0%, #3d49d6 55%, #262f9e 100%);
   box-shadow: 0 22px 40px -26px rgba(40, 55, 180, .75);
   animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards;
 }
 .yj-head::before {
   content: "";
   position: absolute;
-  right: -40px;
-  top: -55px;
-  width: 190px;
-  height: 190px;
+  right: -36px;
+  top: -52px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .1) 0 2px, transparent 2px 10px);
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .12) 0 2px, transparent 2px 10px);
   pointer-events: none;
 }
 .yj-head .back-float {
   position: absolute;
-  left: 14px;
-  top: 14px;
+  left: 16px;
+  top: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: rgba(255, 255, 255, .2);
   color: #fff;
-  font-size: 16px;
+  font-size: 17px;
   text-decoration: none;
   z-index: 1;
 }
 .yj-head h1 {
-  margin: 26px 0 0;
-  font-size: clamp(26px, 7.5vw, 32px);
+  margin: 0;
+  font-size: clamp(24px, 7vw, 30px);
   font-weight: 900;
   letter-spacing: .06em;
 }
-.yj-head p {
-  margin-top: 6px;
+.yj-head .sub {
+  margin-top: 5px;
   font-size: 11px;
-  letter-spacing: .12em;
-  opacity: .85;
+  letter-spacing: .06em;
+  opacity: .88;
 }
 .yj-count {
   position: absolute;
   right: 16px;
-  bottom: 16px;
+  bottom: 18px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .18);
   font-size: 10.5px;
   font-weight: 700;
 }
-/* 英雄图卡：上图下名，两列网格 */
+.tip-line {
+  margin: -4px 0 12px 4px;
+  font-size: 11px;
+  color: #8a93b8;
+}
+
+/* 英雄图卡：渐变底 + 透明立绘 + 名字 */
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -87,34 +93,80 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
-  background: #1a2150;
-  box-shadow: 0 16px 30px -20px rgba(20, 40, 120, .6);
-  transition: transform .15s ease, box-shadow .15s ease;
+  background: var(--bg);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 14px 28px -20px rgba(20, 40, 120, .35);
+  transition: transform .16s ease, box-shadow .16s ease;
   animation: rise .5s cubic-bezier(.2, .7, .2, 1) backwards;
+  text-decoration: none;
 }
-.hero-card:hover { transform: translateY(-2px); box-shadow: 0 22px 36px -20px rgba(20, 40, 120, .75); }
+.hero-card:hover { transform: translateY(-3px); box-shadow: 0 20px 34px -20px rgba(20, 40, 120, .5); }
 .hero-card:active { transform: scale(.98); }
-.hero-card img {
+.hero-art-wrap {
+  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  display: block;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
 }
-.hero-name {
-  padding: 10px 12px 11px;
+.hero-art-wrap::before {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  width: 118px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(20, 30, 80, .22), transparent 70%);
+  filter: blur(3px);
+}
+.hero-art-wrap img {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 12px rgba(10, 20, 60, .18));
+}
+/* 右下角小喇叭：直接播台词 */
+.voice-btn {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  top: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3d49d6;
+}
+.voice-btn.playing { background: #3d49d6; }
+.hero-name-bar {
+  position: relative;
+  z-index: 1;
+  padding: 9px 10px 10px;
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: blur(6px);
   text-align: center;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 900;
   letter-spacing: .04em;
-  color: #fff;
-  background: linear-gradient(160deg, #2b35a0, #1a2150);
+  color: #1b2352;
 }
 @media (max-width: 360px) {
   .yj-page { padding-left: 12px; padding-right: 12px; }
   .hero-grid { gap: 10px; }
-  .hero-name { font-size: 13.5px; padding: 8px 10px 9px; }
+  .hero-name-bar { font-size: 13px; }
 }
 </style>
 </head>
@@ -123,51 +175,84 @@
     <header class="yj-head">
       <a class="back-float" href="mid.html" aria-label="返回音乐盒">‹</a>
       <h1>永数无间</h1>
-      <p>HEROES · 英雄列表</p>
+      <p class="sub">点英雄看详情 · 点喇叭听台词</p>
       <span class="yj-count" id="count"></span>
     </header>
+    <p class="tip-line">共 22 位英雄 · 台词为 AI 合成</p>
 
     <div class="hero-grid" id="list"></div>
   </main>
 
+  <audio id="voice-audio" preload="none"></audio>
+
   <script>
   (() => {
+    // 每位英雄配一套柔和浅色渐变，和立绘本身色彩呼应
     const heroes = [
-      { name: '宁红夜',     img: 'nhy' },
-      { name: '特木尔',     img: 'tme' },
-      { name: '天海',       img: 'th' },
-      { name: '迦南',       img: 'jn' },
-      { name: '季沧海',     img: 'jch' },
-      { name: '土御门胡桃', img: 'tymht' },
-      { name: '妖刀姬',     img: 'ydj' },
-      { name: '崔三娘',     img: 'csn' },
-      { name: '岳山',       img: 'ys' },
-      { name: '无尘',       img: 'wc' },
-      { name: '顾清寒',     img: 'gqh' },
-      { name: '武田信忠',   img: 'wq' },
-      { name: '殷紫萍',     img: 'yzp' },
-      { name: '季莹莹',     img: 'jyy' },
-      { name: '玉玲珑',     img: 'yll' },
-      { name: '哈迪',       img: 'hd' },
-      { name: '胡为',       img: 'hw' },
-      { name: '沈妙',       img: 'sm' },
-      { name: '张起灵',     img: 'zql' },
-      { name: '魏轻',       img: 'wz' },
-      { name: '席拉',       img: 'lm' },
-      { name: '蓝梦',       img: 'lxh' }
+      { name: '宁红夜',     code: 'nhy',   bg: 'linear-gradient(165deg,#fff0f0,#f7d4dc)' },
+      { name: '特木尔',     code: 'tme',   bg: 'linear-gradient(165deg,#fff6e5,#f5e0b8)' },
+      { name: '天海',       code: 'th',    bg: 'linear-gradient(165deg,#fff3e6,#f2d8b8)' },
+      { name: '迦南',       code: 'jn',    bg: 'linear-gradient(165deg,#f5eeff,#e2d4ff)' },
+      { name: '季沧海',     code: 'jch',   bg: 'linear-gradient(165deg,#ffefe8,#ffd2be)' },
+      { name: '土御门胡桃', code: 'tymht', bg: 'linear-gradient(165deg,#fff2f6,#fbd9e8)' },
+      { name: '妖刀姬',     code: 'ydj',   bg: 'linear-gradient(165deg,#f3e8ff,#d9c6fa)' },
+      { name: '崔三娘',     code: 'csn',   bg: 'linear-gradient(165deg,#e9f8ff,#cceaf8)' },
+      { name: '岳山',       code: 'ys',    bg: 'linear-gradient(165deg,#eef1f5,#d8dfe8)' },
+      { name: '无尘',       code: 'wc',    bg: 'linear-gradient(165deg,#eefaf5,#d2f0e4)' },
+      { name: '顾清寒',     code: 'gqh',   bg: 'linear-gradient(165deg,#eefaff,#d3eefc)' },
+      { name: '武田信忠',   code: 'wq',    bg: 'linear-gradient(165deg,#fff0f0,#f8d3d3)' },
+      { name: '殷紫萍',     code: 'yzp',   bg: 'linear-gradient(165deg,#f0fbe9,#d8f3cb)' },
+      { name: '季莹莹',     code: 'jyy',   bg: 'linear-gradient(165deg,#f5efff,#e2d5ff)' },
+      { name: '玉玲珑',     code: 'yll',   bg: 'linear-gradient(165deg,#fff6e8,#fae3c2)' },
+      { name: '哈迪',       code: 'hd',    bg: 'linear-gradient(165deg,#efeffb,#d5d5f0)' },
+      { name: '胡为',       code: 'hw',    bg: 'linear-gradient(165deg,#fff4e6,#f9dcb8)' },
+      { name: '沈妙',       code: 'sm',    bg: 'linear-gradient(165deg,#fff1ea,#fbd6c8)' },
+      { name: '张起灵',     code: 'zql',   bg: 'linear-gradient(165deg,#eef3ff,#d3def9)' },
+      { name: '魏轻',       code: 'wz',    bg: 'linear-gradient(165deg,#f2f5ff,#dce5fa)' },
+      { name: '席拉',       code: 'lm',    bg: 'linear-gradient(165deg,#fffbe8,#f7ecc0)' },
+      { name: '蓝梦',       code: 'lxh',   bg: 'linear-gradient(165deg,#e8f7ff,#cbeaff)' }
     ];
 
     const list = document.getElementById('list');
+    const audio = document.getElementById('voice-audio');
+    let curBtn = null;
     document.getElementById('count').textContent = heroes.length + ' 位英雄';
 
+    function playVoice(code, btn) {
+      if (curBtn && curBtn !== btn) curBtn.classList.remove('playing');
+      curBtn = btn;
+      try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+      audio.src = 'assets/hero-voice/' + code + '.mp3';
+      btn.classList.add('playing');
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => btn.classList.remove('playing'));
+    }
+    audio.addEventListener('ended', () => {
+      if (curBtn) curBtn.classList.remove('playing');
+      curBtn = null;
+    });
+    audio.addEventListener('pause', () => {
+      if (curBtn) curBtn.classList.remove('playing');
+    });
+
     heroes.forEach((h, i) => {
-      const a = document.createElement('a');
+      const a = document.createElement('div');
       a.className = 'hero-card';
-      a.href = 'hero.html?name=' + encodeURIComponent(h.name);
-      a.style.animationDelay = Math.min(i * 0.03, 0.4) + 's';
+      a.style.setProperty('--bg', h.bg);
+      a.style.animationDelay = Math.min(i * 0.025, 0.35) + 's';
       a.innerHTML =
-        '<img src="assets/heroes/' + h.img + '.jpg" alt="' + h.name + '立绘" loading="lazy">' +
-        '<span class="hero-name">' + h.name + '</span>';
+        '<a href="hero.html?name=' + encodeURIComponent(h.name) + '" style="display:flex;flex-direction:column;text-decoration:none;">' +
+          '<span class="hero-art-wrap">' +
+            '<img src="assets/heroes/' + h.code + '.png" alt="' + h.name + '立绘" loading="lazy">' +
+          '</span>' +
+          '<span class="hero-name-bar">' + h.name + '</span>' +
+        '</a>' +
+        '<button class="voice-btn" type="button" aria-label="播放' + h.name + '台词">🔊</button>';
+      a.querySelector('.voice-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        playVoice(h.code, e.currentTarget);
+      });
       list.appendChild(a);
     });
   })();
