@@ -192,6 +192,12 @@ a:focus-visible, button:focus-visible {
   gap: 12px;
   height: clamp(236px, 62vw, 268px);
 }
+/* 草图版首页：只留表情包+游戏两个卡，去掉声明卡后比例调整 */
+.bento.two {
+  grid-template-rows: 1fr;
+  height: clamp(210px, 55vw, 240px);
+}
+.bento.two .card-sticker { grid-row: auto; }
 .card {
   position: relative;
   display: flex;

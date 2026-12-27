@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e9f75">
+<title>音乐盒 · 选择入口</title>
+<meta name="description" content="音乐盒——选择入口。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<style>
+/* 中间选择页：两张通栏大卡 */
+.mid-wrap {
+  width: min(100%, 460px);
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: calc(26px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.mid-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 168px;
+  padding: 20px 22px;
+  border-radius: 26px;
+  overflow: hidden;
+  color: #fff;
+  transition: transform .18s ease, box-shadow .18s ease;
+  animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+.mid-card:nth-child(2) { animation-delay: .08s; }
+.mid-card:hover { transform: translateY(-2px); }
+.mid-card:active { transform: scale(.99); }
+.mid-kun {
+  background:
+    radial-gradient(320px 200px at 95% 0%, rgba(255, 255, 255, .24), transparent 70%),
+    linear-gradient(135deg, #25d0a0 0%, #12ad81 52%, #0a8a64 100%);
+  box-shadow: 0 26px 50px -24px rgba(10, 130, 98, .65), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.mid-yj {
+  background:
+    radial-gradient(320px 200px at 95% 0%, rgba(255, 255, 255, .18), transparent 70%),
+    linear-gradient(135deg, #5b6cff 0%, #3d49d6 55%, #262f9e 100%);
+  box-shadow: 0 26px 50px -24px rgba(40, 55, 180, .65), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.mid-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mid-card h1 {
+  margin: 0;
+  font-size: clamp(28px, 8.5vw, 38px);
+  font-weight: 900;
+  letter-spacing: .04em;
+  line-height: 1.1;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .12);
+}
+.mid-sub {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  font-size: clamp(11px, 3vw, 12.5px);
+  letter-spacing: .08em;
+  opacity: .9;
+}
+.mid-card .enter { flex: none; }
+.mid-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(18px, 5vw, 28px);
+}
+.mid-tag {
+  font-size: clamp(11px, 3vw, 12.5px);
+  letter-spacing: .1em;
+  opacity: .92;
+}
+.mid-badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(4, 40, 80, .22);
+  color: rgba(255, 255, 255, .85);
+  font-size: 10px;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.mid-kun .mid-badge { background: rgba(4, 70, 50, .18); }
+</style>
+</head>
+<body class="page-home">
+  <main class="mid-wrap">
+    <a class="mid-card mid-kun" href="enter.html" aria-label="进入坤坤盒：音效与音乐">
+      <div class="mid-top">
+        <h1>坤坤盒</h1>
+        <span class="enter">进入 <span class="enter-arrow" aria-hidden="true">→</span></span>
+      </div>
+      <div class="mid-foot">
+        <span class="mid-tag">点一下，坤一下</span>
+        <span class="mid-badge">59 个声音</span>
+      </div>
+    </a>
+
+    <a class="mid-card mid-yj" href="yjwj.html" aria-label="进入永数无间">
+      <div class="mid-top">
+        <h1>永数无间</h1>
+        <span class="enter">进入 <span class="enter-arrow" aria-hidden="true">→</span></span>
+      </div>
+      <div class="mid-foot">
+        <span class="mid-tag">敬请期待</span>
+        <span class="mid-badge">NEW</span>
+      </div>
+    </a>
+
+    <footer class="home-foot">声音与图片均来源于网络 · 仅供娱乐交流</footer>
+  </main>
+</body>
+</html>
