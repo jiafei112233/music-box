@@ -4,100 +4,179 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3d49d6">
-<title>永数无间 · 敬请期待</title>
-<meta name="description" content="永数无间专区，敬请期待。">
+<title>永数无间 · 英雄列表</title>
+<meta name="description" content="永数无间英雄列表。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css?v=4">
 <style>
 .yj-page {
-  width: min(100%, 460px);
+  width: min(100%, 560px);
   margin: 0 auto;
   min-height: 100dvh;
-  padding: calc(26px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
 }
-.yj-hero {
+.yj-head {
   position: relative;
-  padding: 26px 22px 24px;
-  border-radius: 28px;
+  margin: 4px 0 14px;
+  padding: 18px 20px 16px;
+  border-radius: 24px;
   overflow: hidden;
   color: #fff;
-  text-align: center;
   background:
-    radial-gradient(300px 200px at 90% 0%, rgba(255, 255, 255, .16), transparent 70%),
+    radial-gradient(260px 160px at 90% 0%, rgba(255, 255, 255, .16), transparent 70%),
     linear-gradient(140deg, #5b6cff 0%, #3d49d6 55%, #262f9e 100%);
-  box-shadow: 0 26px 50px -24px rgba(40, 55, 180, .65), inset 0 1px 0 rgba(255, 255, 255, .25);
+  box-shadow: 0 22px 40px -26px rgba(40, 55, 180, .75);
   animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards;
 }
-.yj-hero::before {
+.yj-head::before {
   content: "";
   position: absolute;
-  right: -50px;
-  top: -60px;
-  width: 200px;
-  height: 200px;
+  right: -40px;
+  top: -55px;
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
   background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .1) 0 2px, transparent 2px 10px);
   pointer-events: none;
 }
-.yj-icon {
+.yj-head .back-float {
+  position: absolute;
+  left: 14px;
+  top: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, .18);
-  font-size: 30px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
 }
-.yj-hero h1 {
-  margin-top: 14px;
-  font-size: clamp(26px, 8vw, 34px);
+.yj-head h1 {
+  margin: 26px 0 0;
+  font-size: clamp(26px, 7.5vw, 32px);
   font-weight: 900;
   letter-spacing: .06em;
 }
-.yj-hero p {
-  margin-top: 8px;
-  font-size: 12px;
-  letter-spacing: .1em;
-  opacity: .88;
+.yj-head p {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  opacity: .85;
 }
-.yj-soon {
-  padding: 22px;
-  border-radius: 22px;
+.yj-count {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+/* 英雄行 */
+.hero-list { display: flex; flex-direction: column; gap: 10px; }
+.hero-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: 20px;
   background: #fff;
-  border: 1px solid rgba(20, 40, 120, .08);
-  box-shadow: var(--shadow-soft);
-  text-align: center;
-  font-size: 12.5px;
-  line-height: 1.8;
-  color: #5a6280;
-  animation: rise .55s .1s cubic-bezier(.2, .7, .2, 1) backwards;
+  border: 1px solid rgba(20, 40, 120, .06);
+  box-shadow: 0 14px 28px -22px rgba(20, 40, 120, .4);
+  transition: transform .15s ease, box-shadow .15s ease;
+  animation: rise .5s cubic-bezier(.2, .7, .2, 1) backwards;
 }
-.yj-soon strong { color: #2c358f; font-weight: 900; }
-.yj-back {
-  text-align: center;
-  font-size: 12.5px;
-  color: #7ca89a;
+.hero-row:hover { transform: translateY(-2px); box-shadow: 0 20px 34px -22px rgba(20, 40, 120, .55); }
+.hero-row:active { transform: scale(.985); }
+.hero-emoji {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-size: 22px;
+  background: #eef1ff;
+}
+.hero-row:nth-child(3n+2) .hero-emoji { background: #fff1d8; }
+.hero-row:nth-child(3n) .hero-emoji { background: #e7f9f2; }
+.hero-info { flex: 1; min-width: 0; }
+.hero-name { font-size: 16px; font-weight: 900; letter-spacing: .03em; color: var(--ink); }
+.hero-role { margin-top: 2px; font-size: 10.5px; color: #8a93b8; }
+.hero-arrow {
+  flex: none;
+  color: #3d49d6;
+  font-size: 13px;
+  font-weight: 800;
+}
+@media (max-width: 360px) {
+  .yj-page { padding-left: 12px; padding-right: 12px; }
+  .hero-row { min-height: 58px; padding: 10px 13px; }
+  .hero-emoji { width: 38px; height: 38px; font-size: 18px; }
 }
 </style>
 </head>
 <body>
   <main class="yj-page">
-    <div class="yj-hero">
-      <div class="yj-icon" aria-hidden="true">⚔️</div>
+    <header class="yj-head">
+      <a class="back-float" href="mid.html" aria-label="返回音乐盒">‹</a>
       <h1>永数无间</h1>
-      <p>YONG SHU WU JIAN</p>
-    </div>
-    <div class="yj-soon">
-      专区正在搭建中<br>
-      <strong>敬请期待</strong>
-    </div>
-    <a class="yj-back" href="mid.html">← 返回音乐盒</a>
+      <p>HEROES · 英雄列表</p>
+      <span class="yj-count" id="count"></span>
+    </header>
+
+    <div class="hero-list" id="list"></div>
   </main>
+
+  <script>
+  (() => {
+    const heroes = [
+      { name: '宁红夜',   emoji: '🌙', role: '昆仑玄女 · 盲剑客' },
+      { name: '特木尔',   emoji: '🐺', role: '苍狼王后裔 · 风之斗士' },
+      { name: '天海',     emoji: '🗿', role: '隐族使者 · 金刚之怒' },
+      { name: '迦南',     emoji: '🗡️', role: '宝藏猎人 · 曼妙刺客' },
+      { name: '季沧海',   emoji: '🔥', role: '炎州豪侠 · 烈火拳魂' },
+      { name: '土御门胡桃', emoji: '🌸', role: '日轮之花 · 天才阴阳师' },
+      { name: '妖刀姬',   emoji: '⛓️', role: '妖刀之主 · 无人能躲' },
+      { name: '崔三娘',   emoji: '🌊', role: '薄雾海首领 · 纵横四海' },
+      { name: '岳山',     emoji: '⛰️', role: '武威侯 · 九州镇' },
+      { name: '无尘',     emoji: '🧘', role: '隐族使者 · 尘心不染' },
+      { name: '顾清寒',   emoji: '❄️', role: '藏雨阁主 · 冰寒飞影' },
+      { name: '武田信忠', emoji: '🎎', role: '剑术教师 · 吾道不可弃' },
+      { name: '殷紫萍',   emoji: '🌿', role: '济世医者 · 妙手回春' },
+      { name: '季莹莹',   emoji: '🏮', role: '白无常 · 阴阳双生' },
+      { name: '玉玲珑',   emoji: '🦊', role: '天狐灵姿 · 狡黠善变' },
+      { name: '哈迪',     emoji: '💀', role: '冥府行者 · 幽冥之主' },
+      { name: '胡为',     emoji: '🐯', role: '虎啸山林 · 悍勇无双' },
+      { name: '沈妙',     emoji: '🧨', role: '义军副官 · 妙手妙技' },
+      { name: '魏轻',     emoji: '⚖️', role: '执金卫 · 玉面判官' },
+      { name: '席拉',     emoji: '✨', role: '光影神教 · 神愈者' },
+      { name: '蓝梦',     emoji: '🎪', role: '彩戏师 · 闲适逍遥' },
+      { name: '万钧',     emoji: '⚡', role: '雷行千里 · 势不可挡' }
+    ];
+
+    const list = document.getElementById('list');
+    document.getElementById('count').textContent = heroes.length + ' 位英雄';
+
+    heroes.forEach((h, i) => {
+      const a = document.createElement('a');
+      a.className = 'hero-row';
+      a.href = 'hero.html?name=' + encodeURIComponent(h.name);
+      a.style.animationDelay = Math.min(i * 0.03, 0.4) + 's';
+      a.innerHTML =
+        '<span class="hero-emoji" aria-hidden="true">' + h.emoji + '</span>' +
+        '<span class="hero-info"><span class="hero-name">' + h.name + '</span>' +
+        '<span class="hero-role" style="display:block;">' + h.role + '</span></span>' +
+        '<span class="hero-arrow" aria-hidden="true">→</span>';
+      list.appendChild(a);
+    });
+  })();
+  </script>
 </body>
 </html>

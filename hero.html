@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d49d6">
+<title>英雄 · 永数无间</title>
+<meta name="description" content="永数无间英雄详情。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<style>
+.yj-page {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+}
+.hero-head {
+  position: relative;
+  margin: 4px 0 14px;
+  padding: 20px 20px 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(260px 160px at 90% 0%, rgba(255, 255, 255, .16), transparent 70%),
+    linear-gradient(140deg, #5b6cff 0%, #3d49d6 55%, #262f9e 100%);
+  box-shadow: 0 22px 40px -26px rgba(40, 55, 180, .75);
+  animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+.hero-head::before {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -55px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .1) 0 2px, transparent 2px 10px);
+  pointer-events: none;
+}
+.back-float {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+}
+.hero-big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 26px auto 0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .18);
+  font-size: 36px;
+}
+.hero-head h1 {
+  margin-top: 12px;
+  text-align: center;
+  font-size: clamp(26px, 7.5vw, 34px);
+  font-weight: 900;
+  letter-spacing: .06em;
+}
+.hero-head .role {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  opacity: .85;
+}
+.card-sec {
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid rgba(20, 40, 120, .06);
+  box-shadow: var(--shadow-soft);
+  animation: rise .5s .08s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+.card-sec + .card-sec { margin-top: 12px; }
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.sec-title .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3d49d6;
+}
+.sec-text {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #5a6280;
+}
+.hero-back {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #7ca89a;
+}
+</style>
+</head>
+<body>
+  <main class="yj-page" id="app"></main>
+
+  <script>
+  (() => {
+    const heroes = {
+      '宁红夜':   { emoji: '🌙', role: '昆仑玄女 · 盲剑客', desc: '西出昆仑的盲剑客，美丽危险的赤练蛇。剧毒早已刻入血脉，利刃永不离身。被遮蔽的双眼，将在宿命来临时再次凝视世界。' },
+      '特木尔':   { emoji: '🐺', role: '苍狼王后裔 · 风之斗士', desc: '苍狼的血脉再度长啸之时，草原上的风暴便会肆虐。先祖的传说刻在脑海，伟大的荣光就在眼前。来自草原上的狼，将再度狂奔。' },
+      '天海':     { emoji: '🗿', role: '隐族使者 · 金刚之怒', desc: '云游天下，他终于找到心中答案——挽救世间，哪怕牺牲自己。雷霆之怒，化为嗔怒金刚，扫除一切业障，拦路者将承受无尽怒火。' },
+      '迦南':     { emoji: '🗡️', role: '宝藏猎人 · 曼妙刺客', desc: '她是曼妙的刺客，也是权贵的梦魇。来自火罗国贫民窟的宝藏猎人，身法灵动，来去无踪。' },
+      '季沧海':   { emoji: '🔥', role: '炎州豪侠 · 烈火拳魂', desc: '出身无极帝国炎州，豪气干云的烈火拳魂，以炽热斗志燃尽一切阻碍。' },
+      '土御门胡桃': { emoji: '🌸', role: '日轮之花 · 天才阴阳师', desc: '日轮之花，天才阴阳师，继承古老传承的大小姐。为了探寻阴阳之道而努力修行。' },
+      '妖刀姬':   { emoji: '⛓️', role: '妖刀之主 · 无人能躲', desc: '没有人能躲开她的妖刀，刀下亡魂累累。平静下来后，她又会因伤害了太多人而自责。强大并不是一件好事，必须有承受它的能力。' },
+      '崔三娘':   { emoji: '🌊', role: '薄雾海首领 · 纵横四海', desc: '将门之后的崔三娘飘零海外，却胸怀大志、腹有良谋，是纵横捭阖的奇女子。为心中大义而战，称雄四海。' },
+      '岳山':     { emoji: '⛰️', role: '武威侯 · 九州镇', desc: '前无极帝国武威侯。讨逆贼，匡扶社稷主，九州镇。一夫当关，万夫莫开。' },
+      '无尘':     { emoji: '🧘', role: '隐族使者 · 尘心不染', desc: '出身聚窟洲附近的隐族小岛，身负隐族使命。尘心不染，御风而行。' },
+      '顾清寒':   { emoji: '❄️', role: '藏雨阁主 · 冰寒飞影', desc: '曾为无极帝国公主，现为藏雨阁阁主。她不是金枝玉叶，只是誓要雪葬仇敌的冰寒飞影，寻回至亲的飘零孤雁。' },
+      '武田信忠': { emoji: '🎎', role: '剑术教师 · 吾道不可弃', desc: '土御门家的剑术教师。平生不思欲，凡事皆无悔。若行至末路，便以手中之刃，尽斩身前障碍。吾身可灭，吾道不可弃。' },
+      '殷紫萍':   { emoji: '🌿', role: '济世医者 · 妙手回春', desc: '萍生泉动泽四方，问切已如花解语。温婉灵动的少女状似柔弱，却在国仇家恨前果敢坚毅。救一人易，救天下人难……但紫萍愿意一试。' },
+      '季莹莹':   { emoji: '🏮', role: '白无常 · 阴阳双生', desc: '无常司白无常，年龄十八，出身炎州季家。手持魂灯，游走于阴阳之间。' },
+      '玉玲珑':   { emoji: '🦊', role: '天狐灵姿 · 狡黠善变', desc: '狡黠善变，是融有天狐魂魄的倾世灵姿；通晓万物，是传自隐族通教的不宣之秘。' },
+      '哈迪':     { emoji: '💀', role: '冥府行者 · 幽冥之主', desc: '行走于幽冥之间的神秘行者，掌控死亡之力，令敌人闻风丧胆。' },
+      '胡为':     { emoji: '🐯', role: '虎啸山林 · 悍勇无双', desc: '虎啸山林，悍勇无双。以刚猛之力横扫战场，势不可挡。' },
+      '沈妙':     { emoji: '🧨', role: '义军副官 · 妙手妙技', desc: '出身东南沿海剑阁，义军领袖副官。爱好爆炸、烟花、火器、机械装置，此乃人妙手妙、才妙技妙之妙龄女子。' },
+      '魏轻':     { emoji: '⚖️', role: '执金卫 · 玉面判官', desc: '无极帝国执金卫都统，绰号玉面判官。少入正法司，断狱清明，决事刚果。誓要让真相昭然，水落石出。' },
+      '席拉':     { emoji: '✨', role: '光影神教 · 神愈者', desc: '月轮国光影神教神愈者，研读光影圣典，以圣光治愈伤痛、驱散黑暗。' },
+      '蓝梦':     { emoji: '🎪', role: '彩戏师 · 闲适逍遥', desc: '自幼流落街头的彩戏师蓝梦，很早就明白这世间道理——除了吃饭和活着，没什么值得放在心上。可惜江湖路远，麻烦不断。' },
+      '万钧':     { emoji: '⚡', role: '雷行千里 · 势不可挡', desc: '雷行千里，势不可挡。以雷霆万钧之势粉碎一切敌人。' }
+    };
+
+    const name = new URLSearchParams(location.search).get('name') || '';
+    const h = heroes[name] || null;
+    const app = document.getElementById('app');
+
+    if (!h) {
+      app.innerHTML =
+        '<div class="hero-head"><a class="back-float" href="yjwj.html">‹</a>' +
+        '<div class="hero-big">❓</div><h1>未找到英雄</h1><p class="role">请从列表重新选择</p></div>' +
+        '<a class="hero-back" href="yjwj.html">← 返回英雄列表</a>';
+      document.title = '英雄 · 永数无间';
+      return;
+    }
+
+    document.title = name + ' · 永数无间';
+    app.innerHTML =
+      '<div class="hero-head"><a class="back-float" href="yjwj.html" aria-label="返回英雄列表">‹</a>' +
+      '<div class="hero-big" aria-hidden="true">' + h.emoji + '</div>' +
+      '<h1>' + name + '</h1><p class="role">' + h.role + '</p></div>' +
+      '<div class="card-sec"><div class="sec-title"><span class="dot"></span>英雄简介</div>' +
+      '<p class="sec-text">' + h.desc + '</p></div>' +
+      '<div class="card-sec"><div class="sec-title"><span class="dot"></span>技能与奥义</div>' +
+      '<p class="sec-text">技能与奥义资料整理中，敬请期待。</p></div>' +
+      '<a class="hero-back" href="yjwj.html">← 返回英雄列表</a>';
+  })();
+  </script>
+</body>
+</html>
