@@ -66,5 +66,6 @@
 
   <script src="assets/sounds.js"></script>
   <script src="assets/enter.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>

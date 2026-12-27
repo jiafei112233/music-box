@@ -103,6 +103,15 @@
     setActive(index);
     showMini(index);
     updateActions();
+    // 未缓存音频下载慢时，先给「加载中」反馈，避免用户以为没反应反复点
+    player.setAttribute('data-loading', '1');
+    miniTitle.textContent = SOUNDS[index].label + '（加载中…）';
+    const clearLoading = () => {
+      player.removeAttribute('data-loading');
+      if (current >= 0) miniTitle.textContent = SOUNDS[current].label;
+    };
+    player.addEventListener('playing', clearLoading, { once: true });
+    player.addEventListener('error', clearLoading, { once: true });
 
     const p = player.play();
     if (p && typeof p.catch === 'function') {

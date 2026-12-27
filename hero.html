@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#3d49d6">
 <title>英雄 · 永数无间</title>
 <meta name="description" content="永数无间英雄详情与台词。">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="assets/favicon.webp">
 <link rel="stylesheet" href="assets/style.css?v=5">
 <style>
 .yj-page {
@@ -202,7 +202,7 @@
     app.innerHTML =
       '<div class="hero-head" style="--bg:' + h.bg + '">' +
         '<a class="back-float" href="yjwj.html" aria-label="返回英雄列表">‹</a>' +
-        '<div class="hero-art-wrap"><img src="assets/heroes/' + h.code + '.png" alt="' + name + '立绘"></div>' +
+        '<div class="hero-art-wrap"><img src="assets/heroes/' + h.code + '.webp" alt="' + name + '立绘"></div>' +
         '<div class="hero-title"><h1>' + name + '</h1><p class="hero-role">' + h.role + '</p></div>' +
       '</div>' +
       '<div class="quote-card">' +
@@ -232,5 +232,6 @@
     });
   })();
   </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>

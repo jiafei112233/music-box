@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#3d49d6">
 <title>永数无间 · 英雄列表</title>
 <meta name="description" content="永数无间英雄列表，点英雄看详情听台词。">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="assets/favicon.webp">
 <link rel="stylesheet" href="assets/style.css?v=5">
 <style>
 .yj-page {
@@ -243,7 +243,7 @@
       a.innerHTML =
         '<a href="hero.html?name=' + encodeURIComponent(h.name) + '" style="display:flex;flex-direction:column;text-decoration:none;">' +
           '<span class="hero-art-wrap">' +
-            '<img src="assets/heroes/' + h.code + '.png" alt="' + h.name + '立绘" loading="lazy">' +
+            '<img src="assets/heroes/' + h.code + '.webp" alt="' + h.name + '立绘" loading="lazy">' +
           '</span>' +
           '<span class="hero-name-bar">' + h.name + '</span>' +
         '</a>' +
@@ -255,7 +255,21 @@
       });
       list.appendChild(a);
     });
+    // 进入页面空闲后，在后台预取全部立绘与语音，点详情页/点台词时秒开
+    setTimeout(() => {
+      const fetchIdle = (u) => fetch(u, { cache: 'force-cache' }).catch(() => {});
+      heroes.forEach(h => {
+        const im = new Image();
+        im.src = 'assets/heroes/' + h.code + '.webp';
+      });
+      // 语音文件小（20KB/条），空闲时逐个后台拉进缓存
+      heroes.forEach((h, idx) => {
+        setTimeout(() => fetchIdle('assets/hero-voice/' + h.code + '.mp3'), idx * 400);
+      });
+    }, 1500);
+
   })();
   </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>
